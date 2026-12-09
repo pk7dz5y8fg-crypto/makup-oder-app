@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉCLAT BEAUTY | 화장품 스토어</title>
+<style>
+:root{--ink:#292522;--muted:#827b75;--line:#eee8e2;--cream:#faf7f3;--rose:#b77c78;--rose-dark:#95615e;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans KR",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1180px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:4px}.logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.tab{background:transparent;color:var(--muted);padding:10px 13px;border-radius:30px;font-size:13px}
+nav button.active,.tab.active{background:#f3e9e5;color:var(--rose-dark)}
+.hero{max-width:1180px;margin:28px auto 20px;padding:0 24px}
+.hero-inner{min-height:220px;background:linear-gradient(110deg,#eadbd3,#f4eae3 55%,#e7d6ce);padding:42px 48px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#876b63}.hero h1{font:normal clamp(30px,5vw,48px) Georgia,serif;margin:13px 0 10px}.hero p{font-size:13px;color:#75645e;line-height:1.7;margin:0}
+.hero-mark{font:italic 100px Georgia;color:#fff8;transform:rotate(-12deg);padding-right:30px}
+main{max-width:1180px;margin:0 auto;padding:0 24px 60px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:32px 0 18px}.section-head h2{font:normal 25px Georgia,serif;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.filter{background:#fff;border:1px solid var(--line);padding:9px 15px;border-radius:30px;color:#6d625c;font-size:12px}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.product{background:white;border:1px solid var(--line);min-width:0}.product-art{height:210px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#f4ece7,#e9dcd4);overflow:hidden}
+.product-art:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#fff7}
+.pack{position:relative;z-index:1;width:78px;height:125px;border-radius:13px 13px 19px 19px;background:linear-gradient(90deg,#c9a99a,#f3dfd3 48%,#bd9688);box-shadow:12px 15px 22px #80665a33;display:flex;align-items:center;justify-content:center;color:#765b50;font:9px Georgia;letter-spacing:1px;text-align:center;padding:8px}
+.pack.round{width:110px;height:72px;border-radius:50%;background:linear-gradient(140deg,#d9b5a7,#f2ded4,#b88d7f)}
+.pack.slim{width:35px;height:145px;border-radius:9px;background:linear-gradient(90deg,#a56d68,#e6b9b0,#9b625f)}
+.product-info{padding:15px}.category{font-size:10px;letter-spacing:1.5px;color:var(--rose)}.product h3{font-size:14px;margin:7px 0}.desc{font-size:11px;color:var(--muted);min-height:16px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{font-weight:bold;font-size:14px}.add{background:var(--ink);color:white;padding:9px 13px;font-size:11px}.add:disabled{background:#bbb;cursor:not-allowed}
+.panel{background:white;border:1px solid var(--line);padding:22px;margin-top:25px}.panel h3{font:normal 21px Georgia,serif;margin:0 0 16px}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-line small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#f4efeb;width:25px;height:25px}.total{display:flex;justify-content:space-between;font-weight:bold;padding:18px 0}
+.primary{background:var(--rose);color:white;padding:13px 20px;font-size:12px}.primary:hover{background:var(--rose-dark)}.secondary{background:#f3efeb;color:#5e5550;padding:10px 14px;font-size:12px}
+input,select{border:1px solid var(--line);padding:11px;background:white;min-width:0;width:100%;font-size:12px;margin:5px 0 12px}label{font-size:11px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.wide{grid-column:1/-1}
+.hidden{display:none!important}.admin-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}.admin-table th{color:var(--muted);font-weight:normal;background:#faf8f6}.admin-table button{padding:7px 9px;margin:2px;font-size:11px;background:#f1ece8}
+.status{display:inline-block;padding:5px 8px;background:#f5ece8;color:#8d625d;font-size:10px}
+.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+footer{text-align:center;color:#a39a93;padding:28px;font:10px Georgia;letter-spacing:2px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-art{height:165px}.hero-inner{padding:30px 24px}.hero-mark{font-size:65px;padding:0}.top{padding:15px 16px;align-items:flex-start;flex-direction:column}main,.hero{padding-left:16px;padding-right:16px}.admin-table{display:block;overflow-x:auto;white-space:nowrap}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.product-art{height:135px}.pack{transform:scale(.8)}.hero-mark{display:none}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="logo">ÉCLAT BEAUTY<small>YOUR DAILY BEAUTY EDIT</small></div>
+  <nav><button class="active" id="shopNav" onclick="showPage('shop')">SHOP</button><button id="adminNav" onclick="showPage('admin')">ADMIN</button><button onclick="document.getElementById('cartPanel').scrollIntoView({behavior:'smooth'})">BAG (<span id="bagCount">0</span>)</button></nav>
+</div></header>
+<section class="hero"><div class="hero-inner"><div><div class="eyebrow">THE BEAUTY COLLECTION</div><h1>Find Your Everyday Glow.</h1><p>매일의 아름다움을 완성하는 뷰티 아이템<br>당신만의 무드를 찾아보세요.</p></div><div class="hero-mark">É.</div></div></section>
+<main>
+<section id="shopPage">
+ <div class="section-head"><h2>Beauty Selection</h2><span>CURATED FOR YOU</span></div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="products"></div>
+ <section class="panel" id="cartPanel"><h3>Your Shopping Bag</h3><div id="cartItems"></div><div class="total"><span>총 주문 금액</span><span id="cartTotal">0원</span></div>
+  <div class="form-grid"><div><label>이름</label><input id="buyerName" placeholder="주문자 이름"></div><div><label>연락처</label><input id="buyerPhone" placeholder="010-0000-0000"></div></div>
+  <button class="primary" onclick="placeOrder()">주문하기</button><div class="notice">학습용 데모입니다. 결제 없이 주문 내역이 이 브라우저에 저장됩니다.</div>
+ </section>
+</section>
+<section id="adminPage" class="hidden">
+ <div class="section-head"><h2>Admin Dashboard</h2><span>STORE MANAGEMENT</span></div>
+ <div class="admin-toolbar"><button class="tab active" id="ordersTab" onclick="adminTab('orders')">주문 관리</button><button class="tab" id="stockTab" onclick="adminTab('stock')">상품·재고 관리</button></div>
+ <div id="ordersView" class="panel"><h3>주문 내역</h3><div id="ordersTable"></div></div>
+ <div id="stockView" class="panel hidden"><h3>상품 관리</h3>
+  <div class="form-grid">
+   <div><label>상품명</label><input id="newName" placeholder="예: 글로우 쿠션 파운데이션"></div>
+   <div><label>카테고리</label><select id="newCategory"><option>파운데이션</option><option>마스카라</option><option>블러셔</option><option>쉐딩</option><option>립스틱</option><option>아이섀도우</option></select></div>
+   <div><label>가격</label><input id="newPrice" type="number" min="0" placeholder="25000"></div>
+   <div><label>재고 수량</label><input id="newStock" type="number" min="0" placeholder="20"></div>
+  </div><button class="primary" onclick="addProduct()">상품 등록</button><div id="stockTable" style="margin-top:20px"></div>
+ </div>
+ <p class="notice">관리자 화면은 학습용으로 별도 로그인 없이 열립니다. 데이터는 현재 브라우저의 저장 공간에 보관됩니다.</p>
+</section>
+</main>
+<footer>ÉCLAT BEAUTY · BEAUTY IN YOUR OWN WAY</footer>
+<script>
+const initialProducts=[
+{id:1,name:"세럼 글로우 파운데이션",category:"파운데이션",price:32000,stock:15,desc:"촉촉하고 자연스러운 피부 표현",style:""},
+{id:2,name:"래쉬 볼륨 마스카라",category:"마스카라",price:18000,stock:20,desc:"또렷한 눈매를 연출하는 볼륨",style:"slim"},
+{id:3,name:"소프트 멜팅 블러셔",category:"블러셔",price:21000,stock:18,desc:"맑게 물드는 생기 있는 컬러",style:"round"},
+{id:4,name:"쉐이프 컨투어 듀오",category:"쉐딩",price:23000,stock:12,desc:"자연스러운 음영을 위한 듀오",style:"round"},
+{id:5,name:"벨벳 무드 립스틱",category:"립스틱",price:19000,stock:25,desc:"부드럽게 밀착되는 벨벳 텍스처",style:"slim"},
+{id:6,name:"데일리 아이 팔레트",category:"아이섀도우",price:29000,stock:10,desc:"매일 활용하기 좋은 뉴트럴 컬러",style:"round"}
+];
+const money=n=>Number(n).toLocaleString("ko-KR")+"원";
+let products=JSON.parse(localStorage.getItem("eclat_products")||"null")||initialProducts;
+let orders=JSON.parse(localStorage.getItem("eclat_orders")||"[]");
+let cart={};let category="전체";
+function save(){localStorage.setItem("eclat_products",JSON.stringify(products));localStorage.setItem("eclat_orders",JSON.stringify(orders))}
+function showPage(p){document.getElementById("shopPage").classList.toggle("hidden",p!=="shop");document.getElementById("adminPage").classList.toggle("hidden",p!=="admin");document.getElementById("shopNav").classList.toggle("active",p==="shop");document.getElementById("adminNav").classList.toggle("active",p==="admin");if(p==="admin"){renderOrders();renderStock()}}
+function renderFilters(){let cats=["전체","파운데이션","마스카라","블러셔","쉐딩","립스틱","아이섀도우"];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${category===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("")}
+function setCategory(c){category=c;renderFilters();renderProducts()}
+function renderProducts(){let list=products.filter(p=>category==="전체"||p.category===category);document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="product-art"><div class="pack ${p.style||""}">ÉCLAT<br>BEAUTY</div></div><div class="product-info"><div class="category">${p.category}</div><h3>${escapeHtml(p.name)}</h3><div class="desc">${escapeHtml(p.desc||"나만의 뷰티 루틴을 완성해 보세요")}</div><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="addCart(${p.id})" ${p.stock<1?"disabled":""}>${p.stock<1?"품절":"ADD +"}</button></div></div></article>`).join("")||'<div class="empty">등록된 상품이 없습니다.</div>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p||p.stock<1)return;if((cart[id]||0)>=p.stock){alert("재고 수량을 초과할 수 없습니다.");return}cart[id]=(cart[id]||0)+1;renderCart()}
+function changeQty(id,d){let p=products.find(x=>x.id===id);cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];else if(cart[id]>p.stock){cart[id]=p.stock;alert("재고 수량만큼만 담을 수 있습니다.")}renderCart()}
+function renderCart(){let ids=Object.keys(cart);document.getElementById("bagCount").textContent=ids.reduce((a,id)=>a+cart[id],0);document.getElementById("cartItems").innerHTML=ids.length?ids.map(id=>{let p=products.find(x=>x.id==id);return `<div class="cart-line"><div>${escapeHtml(p.name)}<small>${money(p.price)} · ${cart[id]}개</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${cart[id]}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">장바구니가 비어 있습니다.</div>';document.getElementById("cartTotal").textContent=money(ids.reduce((a,id)=>a+products.find(p=>p.id==id).price*cart[id],0))}
+function placeOrder(){let ids=Object.keys(cart);if(!ids.length){alert("장바구니에 상품을 담아 주세요.");return}let name=document.getElementById("buyerName").value.trim(),phone=document.getElementById("buyerPhone").value.trim();if(!name||!phone){alert("주문자 이름과 연락처를 입력해 주세요.");return}for(let id of ids){let p=products.find(x=>x.id==id);if(!p||p.stock<cart[id]){alert("재고가 변경되었습니다. 장바구니를 확인해 주세요.");return}}
+let items=ids.map(id=>{let p=products.find(x=>x.id==id);p.stock-=cart[id];return {id:p.id,name:p.name,price:p.price,qty:cart[id]}});let total=items.reduce((a,x)=>a+x.price*x.qty,0);orders.unshift({id:Date.now(),name,phone,items,total,status:"주문 접수",date:new Date().toLocaleString("ko-KR")});cart={};save();renderCart();renderProducts();alert("주문이 접수되었습니다!");document.getElementById("buyerName").value="";document.getElementById("buyerPhone").value=""}
+function adminTab(t){document.getElementById("ordersView").classList.toggle("hidden",t!=="orders");document.getElementById("stockView").classList.toggle("hidden",t!=="stock");document.getElementById("ordersTab").classList.toggle("active",t==="orders");document.getElementById("stockTab").classList.toggle("active",t==="stock");if(t==="orders")renderOrders();else renderStock()}
+function renderOrders(){let el=document.getElementById("ordersTable");if(!orders.length){el.innerHTML='<div class="empty">아직 접수된 주문이 없습니다.</div>';return}el.innerHTML=`<table class="admin-table"><thead><tr><th>주문 정보</th><th>상품</th><th>금액</th><th>상태</th><th>관리</th></tr></thead><tbody>${orders.map(o=>`<tr><td>#${o.id.toString().slice(-6)}<br>${escapeHtml(o.name)}<br><small>${escapeHtml(o.phone)} · ${o.date}</small></td><td>${o.items.map(i=>escapeHtml(i.name)+" × "+i.qty).join("<br>")}</td><td>${money(o.total)}</td><td><span class="status">${o.status}</span></td><td><select onchange="updateStatus(${o.id},this.value)">${["주문 접수","배송 준비","배송 완료","주문 취소"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button onclick="deleteOrder(${o.id})">삭제</button></td></tr>`).join("")}</tbody></table>`}
+function updateStatus(id,s){let o=orders.find(x=>x.id===id);if(o){o.status=s;save();renderOrders()}}
+function deleteOrder(id){if(!confirm("이 주문 내역을 삭제할까요?"))return;orders=orders.filter(x=>x.id!==id);save();renderOrders()}
+function addProduct(){let name=document.getElementById("newName").value.trim(),category=document.getElementById("newCategory").value,price=Number(document.getElementById("newPrice").value),stock=Number(document.getElementById("newStock").value);if(!name||price<=0||!Number.isInteger(stock)||stock<0){alert("상품명, 올바른 가격과 재고 수량을 입력해 주세요.");return}products.push({id:Date.now(),name,category,price,stock,desc:"새롭게 등록된 뷰티 아이템",style:""});save();["newName","newPrice","newStock"].forEach(id=>document.getElementById(id).value="");renderStock();renderProducts();alert("상품이 등록되었습니다.")}
+function renderStock(){document.getElementById("stockTable").innerHTML=`<table class="admin-table"><thead><tr><th>상품명</th><th>카테고리</th><th>가격</th><th>재고</th><th>관리</th></tr></thead><tbody>${products.map(p=>`<tr><td>${escapeHtml(p.name)}</td><td>${p.category}</td><td><input style="width:100px;margin:0" type="number" min="0" id="price${p.id}" value="${p.price}"></td><td><input style="width:70px;margin:0" type="number" min="0" id="stock${p.id}" value="${p.stock}"></td><td><button onclick="editProduct(${p.id})">저장</button><button onclick="removeProduct(${p.id})">삭제</button></td></tr>`).join("")}</tbody></table>`}
+function editProduct(id){let p=products.find(x=>x.id===id),price=Number(document.getElementById("price"+id).value),stock=Number(document.getElementById("stock"+id).value);if(price<0||stock<0||!Number.isInteger(stock)){alert("가격과 재고를 올바르게 입력해 주세요.");return}p.price=price;p.stock=stock;save();renderStock();renderProducts();renderCart();alert("상품 정보가 수정되었습니다.")}
+function removeProduct(id){if(!confirm("상품을 삭제할까요?"))return;products=products.filter(p=>p.id!==id);delete cart[id];save();renderStock();renderProducts();renderCart()}
+renderFilters();renderProducts();renderCart();
+</script>
+</body>
+</html>
